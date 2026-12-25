@@ -32,7 +32,7 @@
     "productName": "ComfiO",
     "copyright": "Copyright © 2026 Shubz World",
     "directories": {
-      "output": "dist"
+      "output": "release"
     },
     "files": [
       "dist-electron/**/*",

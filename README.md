@@ -86,7 +86,7 @@ These directories contain settings, sessions, optional Hugging Face credentials,
 npm run package:win
 ```
 
-Builds `ComfiO-Setup-<version>.exe` (NSIS) and `ComfiO-Portable-<version>.exe` in `dist\`.
+Builds `ComfiO-Setup-<version>.exe` (NSIS) and `ComfiO-Portable-<version>.exe` in `release\`.
 
 ## Optional shared Vault
 
