@@ -1,0 +1,17 @@
+name = "comfio-cloud"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "comfio_db"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[[r2_buckets]]
+binding = "VAULT"
+bucket_name = "comfio-private-vault"
+
+[vars]
+APP_LATEST_VERSION = "0.2.8"
+APP_DOWNLOAD_URL = "https://github.com/theshubzworld/ComfiO/releases"
+# Set secrets via: npx wrangler secret put JWT_SECRET / ADMIN_SECRET / DISCORD_CLIENT_SECRET / GOOGLE_CLIENT_SECRET

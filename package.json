@@ -1,0 +1,102 @@
+{
+  "name": "comfio-studio-os",
+  "productName": "ComfiO",
+  "version": "0.2.8",
+  "description": "ComfiO — Open-Source Creative Studio OS for ComfyUI",
+  "author": {
+    "name": "Shubz World",
+    "url": "https://github.com/theshubzworld"
+  },
+  "license": "MIT",
+  "repository": "github:theshubzworld/ComfiO",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "test": "python -m unittest discover -s tests -v && node --experimental-strip-types --test tests/worker.test.mjs",
+    "check:cloud": "tsc --noEmit -p cloud",
+    "build:ui": "npm --prefix desktop/ui run build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:ui && npm run build:electron",
+    "start": "electron .",
+    "dev": "npm run build && electron .",
+    "package:win": "npm run build && electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.3"
+  },
+  "build": {
+    "appId": "com.shubzworld.comfio",
+    "productName": "ComfiO",
+    "copyright": "Copyright © 2026 Shubz World",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "desktop/ui/public/icon.ico",
+      "desktop/ui/public/logo.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "desktop/core",
+        "to": "backend/desktop/core",
+        "filter": [
+          "**/*.py",
+          "!**/user_data/**",
+          "!**/*.pyc",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "desktop/ui/dist",
+        "to": "backend/desktop/ui/dist"
+      },
+      {
+        "from": "custom_nodes",
+        "to": "backend/custom_nodes",
+        "filter": [
+          "**/*.py",
+          "!**/user_data/**",
+          "!**/*.pyc",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "cloud/schema.sql",
+        "to": "backend/cloud/schema.sql"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "desktop/ui/public/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ComfiO",
+      "installerIcon": "desktop/ui/public/icon.ico",
+      "uninstallerIcon": "desktop/ui/public/icon.ico",
+      "runAfterFinish": true
+    }
+  }
+}
