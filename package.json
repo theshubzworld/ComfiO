@@ -8,6 +8,7 @@
     "url": "https://github.com/theshubzworld"
   },
   "license": "MIT",
+  "funding": "https://buymeacoffee.com/shubzworld",
   "repository": "github:theshubzworld/ComfiO",
   "main": "dist-electron/main.js",
   "scripts": {

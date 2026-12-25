@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ComfiO — Local-First ComfyUI Studio OS for Windows</title>
+    <meta
+      name="description"
+      content="Connect. Launch. Manage. Create. A local-first Windows desktop hub for ComfyUI builds, multi-drive model folders, versioned Workflow Vaults, and Hugging Face model scanning."
+    />
+    <meta name="author" content="Shubz World (@theshubzworld)" />
+    <link rel="icon" type="image/png" href="./assets/icon-256.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://theshubzworld.github.io/ComfiO/" />
+    <meta property="og:title" content="ComfiO — Local-First ComfyUI Studio OS for Windows" />
+    <meta
+      property="og:description"
+      content="Manage multiple ComfyUI builds, shared model drives, versioned workflows, Hugging Face downloads, and local outputs from one clean Windows studio."
+    />
+    <meta property="og:image" content="https://theshubzworld.github.io/ComfiO/assets/og-banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ComfiO — Local-First ComfyUI Studio OS for Windows" />
+    <meta name="twitter:image" content="https://theshubzworld.github.io/ComfiO/assets/og-banner.png" />
+    <link rel="canonical" href="https://theshubzworld.github.io/ComfiO/" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      try {
+        const saved = localStorage.getItem('comfio-site-theme');
+        const t = saved === 'light' ? 'paper' : saved;
+        if (['paper', 'matcha', 'dark', 'espresso'].includes(t)) {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch { /* default theme works without storage */ }
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=1" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="clapper-ribbon" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="ComfiO Home">
+          <img src="./assets/comfio-icon-128.png" alt="" class="brand-mark" width="34" height="34" />
+          <span>Comfi<span class="brand-accent">O</span></span>
+        </a>
+
+        <button type="button" class="menu-toggle btn btn-secondary btn-sm" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 4h16M2 10h16M2 16h16" />
+          </svg>
+        </button>
+
+        <nav id="site-nav" class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#themes">Themes</a>
+          <a href="#reference">Reference</a>
+          <a href="#compare">Compare</a>
+          <a href="#releases">Releases</a>
+          <a href="#more-apps">More Apps</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+            <button type="button" class="theme-dot active" data-set-theme="paper" title="Warm Paper" aria-label="Warm Paper"></button>
+            <button type="button" class="theme-dot" data-set-theme="matcha" title="Matcha Cream" aria-label="Matcha Cream"></button>
+            <button type="button" class="theme-dot" data-set-theme="dark" title="Carbon Dark" aria-label="Carbon Dark"></button>
+            <button type="button" class="theme-dot" data-set-theme="espresso" title="Midnight Espresso" aria-label="Midnight Espresso"></button>
+          </div>
+          <a href="https://github.com/theshubzworld/ComfiO" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" aria-label="GitHub">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span class="btn-text-hide">GitHub</span>
+          </a>
+          <a data-download-setup href="https://github.com/theshubzworld/ComfiO/releases/download/v0.2.8/ComfiO-Setup-0.2.8.exe" class="btn btn-primary btn-sm">
+            Download <span data-version-label>v0.2.8</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Split Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Windows 10/11 · Open Source · MIT</span>
+            </div>
+            <h1>
+              Connect. Launch.<br />
+              Manage. <span class="hl">Create.</span>
+            </h1>
+            <p class="hero-sub">
+              ComfiO is a local-first studio hub for ComfyUI on Windows. Switch builds cleanly, share model folders across drives, install versioned workflows, scan missing models, and review outputs without juggling terminal windows.
+            </p>
+            <div class="hero-cta">
+              <a data-download-setup href="https://github.com/theshubzworld/ComfiO/releases/download/v0.2.8/ComfiO-Setup-0.2.8.exe" class="btn btn-primary btn-lg">
+                Download Setup (<span data-version-label>v0.2.8</span>)
+              </a>
+              <a data-download-portable href="https://github.com/theshubzworld/ComfiO/releases/download/v0.2.8/ComfiO-Portable-0.2.8.exe" class="btn btn-secondary btn-lg">
+                Portable .exe
+              </a>
+            </div>
+            <div class="release-meta">
+              <span class="meta-pill" data-version-label>v0.2.8</span>
+              <span class="meta-pill" id="release-downloads">Windows x64</span>
+              <span class="meta-pill" id="repo-stars">MIT License</span>
+              <span class="meta-pill">Offline Local Vault</span>
+            </div>
+            <p class="smartscreen-note">
+              Unsigned build: Windows SmartScreen may show an Unknown Publisher prompt. Verify SHA-256 below. Requires Python 3.11–3.13 with backend dependencies on PATH.
+            </p>
+          </div>
+
+          <!-- Interactive Studio Monitor -->
+          <div class="studio-monitor" aria-label="Interactive ComfiO studio preview">
+            <div class="monitor-chrome">
+              <div class="traffic-dots" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <span>ComfiO Studio OS · v0.2.8</span>
+              <span>port 8188</span>
+            </div>
+            <div class="monitor-stage">
+              <div class="stage-panel active" data-panel="launchpad">
+                <div class="stage-header">
+                  <span class="stage-title">Launchpad</span>
+                  <span class="status-chip">Engine Ready</span>
+                </div>
+                <div class="stage-card">
+                  <div>
+                    <strong>ComfyUI_Portable_NV</strong>
+                    <small>D:\AI\ComfyUI_windows_portable · Python 3.12</small>
+                  </div>
+                  <span class="status-chip violet">Active Build</span>
+                </div>
+                <div class="stage-log">
+                  <div><span class="ok">[ok]</span> Verified extra_model_paths.yaml section</div>
+                  <div><span class="ok">[ok]</span> 3 model drives indexed (2 online, 1 offline safe)</div>
+                  <div><span class="acc">[info]</span> External stop verified via psutil (PID + folder)</div>
+                  <div><span class="ok">[ok]</span> Redacted diagnostic bundle ready</div>
+                </div>
+              </div>
+
+              <div class="stage-panel" data-panel="vault">
+                <div class="stage-header">
+                  <span class="stage-title">Workflow Vault</span>
+                  <span class="status-chip violet">Local + Cloud</span>
+                </div>
+                <div class="stage-card">
+                  <div>
+                    <strong>Flux-Portrait-Pro.json</strong>
+                    <small>v1.4 · Installed to active build only</small>
+                  </div>
+                  <span class="status-chip">Installed</span>
+                </div>
+                <div class="stage-card">
+                  <div>
+                    <strong>WAN-Video-Upscale.json</strong>
+                    <small>v2.1 · Target-only rollback backup kept</small>
+                  </div>
+                  <span class="status-chip violet">VIP Tier</span>
+                </div>
+              </div>
+
+              <div class="stage-panel" data-panel="drives">
+                <div class="stage-header">
+                  <span class="stage-title">Setup &amp; Drives</span>
+                  <span class="status-chip">Multi-Drive</span>
+                </div>
+                <div class="stage-card">
+                  <div>
+                    <strong>D:\AI_Models</strong>
+                    <small>Primary storage · checkpoints, loras, vae</small>
+                  </div>
+                  <span class="status-chip">Online</span>
+                </div>
+                <div class="stage-card">
+                  <div>
+                    <strong>E:\Archive_Models</strong>
+                    <small>External USB · preserved when disconnected</small>
+                  </div>
+                  <span class="status-chip violet">Offline Safe</span>
+                </div>
+              </div>
+
+              <div class="stage-panel" data-panel="models">
+                <div class="stage-header">
+                  <span class="stage-title">Model Scanner</span>
+                  <span class="status-chip violet">Hugging Face</span>
+                </div>
+                <div class="stage-card">
+                  <div>
+                    <strong>flux1-dev.safetensors</strong>
+                    <small>Detected in UNETLoader · pinned to D:\AI_Models</small>
+                  </div>
+                  <span class="status-chip">Queued</span>
+                </div>
+                <div class="stage-log">
+                  <div><span class="ok">[ok]</span> Active download paths deduplicated</div>
+                  <div><span class="ok">[ok]</span> Staged to temp file + length verified</div>
+                  <div><span class="acc">[info]</span> Concurrency slider applies live (1–8 workers)</div>
+                </div>
+              </div>
+            </div>
+            <div class="monitor-dock" role="tablist" aria-label="Studio modules">
+              <button type="button" class="dock-tab active" role="tab" aria-selected="true" data-stage="launchpad">Launchpad</button>
+              <button type="button" class="dock-tab" role="tab" aria-selected="false" data-stage="vault">Vault</button>
+              <button type="button" class="dock-tab" role="tab" aria-selected="false" data-stage="drives">Drives</button>
+              <button type="button" class="dock-tab" role="tab" aria-selected="false" data-stage="models">Models</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Card Metrics Strip -->
+      <section class="container" aria-label="Key capabilities">
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <div class="metric-val">1–8×</div>
+            <div class="metric-lbl">Live download workers</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">4</div>
+            <div class="metric-lbl">Studio UI themes</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">2</div>
+            <div class="metric-lbl">Vault modes (Local / Cloud)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">16–256</div>
+            <div class="metric-lbl">7-layer Windows icon</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">0</div>
+            <div class="metric-lbl">Mandatory cloud accounts</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6-Card Features Grid -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Features</div>
+            <h2>One calm studio shell around every ComfyUI build you own.</h2>
+            <p>Built for real multi-drive Windows setups where models live on fast NVMe, archives live on external drives, and workflows evolve across versions.</p>
+          </div>
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /></svg>
+              </div>
+              <span class="feature-tag">Multi-Build</span>
+              <h3>Setup &amp; Drives Hub</h3>
+              <p>Connect portable or venv ComfyUI builds and switch safely without losing track of running processes.</p>
+              <ul class="feature-bullets">
+                <li>Blocks switching while a managed engine runs</li>
+                <li>Keeps disconnected external drives visible</li>
+                <li>Pins queued downloads to their original drive</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+              </div>
+              <span class="feature-tag">Process Safety</span>
+              <h3>Verified Launchpad</h3>
+              <p>Start, stop, and inspect live engine logs from one view — including external ComfyUI instances on port 8188.</p>
+              <ul class="feature-bullets">
+                <li>Confirms folder + PID via psutil before stopping</li>
+                <li>Refuses unverified or reused PIDs</li>
+                <li>Redacts credentials in exported diagnostic bundles</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>
+              </div>
+              <span class="feature-tag">Versioning</span>
+              <h3>Workflow Vault</h3>
+              <p>Browse, publish, and install versioned workflows offline locally or connect an optional Cloudflare D1/R2 Vault.</p>
+              <ul class="feature-bullets">
+                <li>Install state scoped to active build and Vault</li>
+                <li>Backs up only the target and previous version</li>
+                <li>Role tiers and single-use VIP key redemption</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+              </div>
+              <span class="feature-tag">Downloads</span>
+              <h3>Model Scanner &amp; Queue</h3>
+              <p>Drop workflow JSON to validate structure, detect loader model references, search Hugging Face, and queue downloads.</p>
+              <ul class="feature-bullets">
+                <li>Links built from real repository files</li>
+                <li>Staged downloads with advertised length checks</li>
+                <li>Live worker concurrency (1–8) &amp; optional mirror</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
+              </div>
+              <span class="feature-tag">Outputs</span>
+              <h3>Local Gallery</h3>
+              <p>Preview generated images and media locally with clean filtering, pagination, and keyboard-accessible cards.</p>
+              <ul class="feature-bullets">
+                <li>Zero cloud uploads for your generated renders</li>
+                <li>Fast Escape dismissal and clean modal dialogs</li>
+                <li>VaultCover fallback for missing previews</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+              </div>
+              <span class="feature-tag">Privacy</span>
+              <h3>Optional Shared Cloud</h3>
+              <p>Stay 100% local or self-host a team Vault on Cloudflare Workers with D1, private R2 storage, and OAuth owner controls.</p>
+              <ul class="feature-bullets">
+                <li>Session clears automatically on gateway change</li>
+                <li>Atomic conditional key redemption in D1</li>
+                <li>No telemetry or third-party tracking baked in</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Theme Showcase -->
+      <section class="section" id="themes">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Design System</div>
+            <h2>Four studio themes — light or dark, zero eye strain.</h2>
+            <p>Click any swatch below to switch this entire page live. ComfiO ships with matching light and dark palettes inside the desktop app.</p>
+          </div>
+          <div class="showcase-grid">
+            <div class="swatch-grid">
+              <button type="button" class="swatch-btn active" data-swatch-theme="paper">
+                <div class="swatch-preview" style="background: linear-gradient(120deg, #fbf8f3 50%, #6d4aff 50%);"></div>
+                <strong>Warm Paper</strong>
+                <span>paper · light studio</span>
+              </button>
+              <button type="button" class="swatch-btn" data-swatch-theme="matcha">
+                <div class="swatch-preview" style="background: linear-gradient(120deg, #f5f9f3 50%, #5b3fd6 50%);"></div>
+                <strong>Matcha Cream</strong>
+                <span>matcha · soft green</span>
+              </button>
+              <button type="button" class="swatch-btn" data-swatch-theme="dark">
+                <div class="swatch-preview" style="background: linear-gradient(120deg, #0c0d12 50%, #8b6eff 50%);"></div>
+                <strong>Carbon Dark</strong>
+                <span>dark · obsidian violet</span>
+              </button>
+              <button type="button" class="swatch-btn" data-swatch-theme="espresso">
+                <div class="swatch-preview" style="background: linear-gradient(120deg, #130f0c 50%, #9d7dff 50%);"></div>
+                <strong>Midnight Espresso</strong>
+                <span>espresso · warm dark</span>
+              </button>
+            </div>
+            <div class="info-card">
+              <div class="section-kicker">Inside ComfiO</div>
+              <h3 style="margin: 0 0 10px; font-size: 1.25rem;">Consistent craft across desktop and web</h3>
+              <p style="margin: 0 0 14px; color: var(--ink-muted);">
+                ComfiO uses Royal Violet accents paired with high-contrast text tokens across Carbon Dark, Sequoia Alabaster, Midnight Espresso, and Matcha. The app also runs with a transparent circular silhouette icon (no square background tile) across 16×16 through 256×256 Windows icon layers.
+              </p>
+              <div class="release-meta">
+                <span class="meta-pill">Segoe UI Variable / Plus Jakarta Sans</span>
+                <span class="meta-pill">Cascadia / JetBrains Mono</span>
+                <span class="meta-pill">Keyboard Friendly</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabbed Reference Panel -->
+      <section class="section" id="reference">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Reference</div>
+            <h2>Quick setup, data directories, and source build commands.</h2>
+          </div>
+          <div class="shortcut-panel">
+            <div class="panel-tabs" role="tablist">
+              <button type="button" class="panel-tab active" data-tab="source">Run From Source</button>
+              <button type="button" class="panel-tab" data-tab="paths">Data Directories</button>
+              <button type="button" class="panel-tab" data-tab="cloud">Optional Cloud Vault</button>
+            </div>
+            <div class="panel-body">
+              <div class="tab-pane active" data-pane="source">
+                <pre class="code-block">git clone https://github.com/theshubzworld/ComfiO.git
+cd ComfiO
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm ci
+npm --prefix desktop/ui ci
+npm run build
+npm start</pre>
+              </div>
+              <div class="tab-pane" data-pane="paths">
+                <pre class="code-block">Electron on Windows      : %APPDATA%\ComfiO\user_data
+Browser preview script   : %LOCALAPPDATA%\ComfiO-Preview\user_data
+Direct Python checkout   : .\user_data\
+
+Keep these folders private — they store local settings, sessions,
+optional Hugging Face tokens, and local Vault state.</pre>
+              </div>
+              <div class="tab-pane" data-pane="cloud">
+                <pre class="code-block">npm --prefix cloud ci
+cd cloud
+npx wrangler d1 create comfio_db
+npx wrangler r2 bucket create comfio-private-vault
+npx wrangler d1 execute comfio_db --remote --file=schema.sql
+npx wrangler secret put JWT_SECRET
+npx wrangler deploy</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Table -->
+      <section class="section" id="compare">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Compare</div>
+            <h2>Why use ComfiO over juggling raw folders?</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="hl-col">ComfiO</th>
+                  <th>Raw Portable Folders</th>
+                  <th>Cloud-Only Platforms</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Switch multiple ComfyUI builds safely</td>
+                  <td class="hl-col yes">Yes — blocks switch while running</td>
+                  <td>Manual shortcuts &amp; BAT scripts</td>
+                  <td>Single managed backend</td>
+                </tr>
+                <tr>
+                  <td>External / disconnected model drives</td>
+                  <td class="hl-col yes">Stays visible &amp; pins downloads</td>
+                  <td>Manual YAML edits</td>
+                  <td>Not applicable</td>
+                </tr>
+                <tr>
+                  <td>Workflow versioning &amp; target-only rollback</td>
+                  <td class="hl-col yes">Yes — local or Cloudflare R2/D1</td>
+                  <td>Manual copies</td>
+                  <td>Vendor lock-in</td>
+                </tr>
+                <tr>
+                  <td>Works offline with zero account required</td>
+                  <td class="hl-col yes">Yes — Local Vault</td>
+                  <td>Yes</td>
+                  <td>No</td>
+                </tr>
+                <tr>
+                  <td>Verified external process stop (port 8188)</td>
+                  <td class="hl-col yes">Yes — psutil PID + folder check</td>
+                  <td>Task Manager guesswork</td>
+                  <td>Not applicable</td>
+                </tr>
+                <tr>
+                  <td>License &amp; cost</td>
+                  <td class="hl-col yes">Free · MIT Open Source</td>
+                  <td>Free</td>
+                  <td>Subscriptions / credits</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Releases 2-Column -->
+      <section class="section" id="releases">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Releases</div>
+            <h2>Download ComfiO for Windows x64.</h2>
+          </div>
+          <div class="releases-grid">
+            <div class="info-card">
+              <div class="section-kicker">Latest Release · <span data-version-label>v0.2.8</span></div>
+              <h3 style="margin: 0 0 8px; font-size: 1.28rem;">Official Windows Executables</h3>
+              <p style="margin: 0; color: var(--ink-muted); font-size: 0.92rem;">
+                Verify the SHA-256 hash in PowerShell using <code>Get-FileHash &lt;file&gt; -Algorithm SHA256</code>.
+              </p>
+              <div class="asset-row">
+                <div class="asset-top">
+                  <div>
+                    <strong>ComfiO-Setup-<span data-version-raw>0.2.8</span>.exe</strong>
+                    <div style="font-size: 0.82rem; color: var(--ink-muted);">NSIS Installer · <span id="setup-size">79.2 MB</span></div>
+                  </div>
+                  <a data-download-setup href="https://github.com/theshubzworld/ComfiO/releases/download/v0.2.8/ComfiO-Setup-0.2.8.exe" class="btn btn-primary btn-sm">Download Setup</a>
+                </div>
+                <div class="asset-hash">SHA-256: <span id="setup-sha">08C65189F77B74FBF99C5F06E29A8E95A01E419F134291320CD1410BD77EFCF2</span></div>
+              </div>
+              <div class="asset-row">
+                <div class="asset-top">
+                  <div>
+                    <strong>ComfiO-Portable-<span data-version-raw>0.2.8</span>.exe</strong>
+                    <div style="font-size: 0.82rem; color: var(--ink-muted);">Portable Electron App · <span id="portable-size">78.8 MB</span></div>
+                  </div>
+                  <a data-download-portable href="https://github.com/theshubzworld/ComfiO/releases/download/v0.2.8/ComfiO-Portable-0.2.8.exe" class="btn btn-secondary btn-sm">Download Portable</a>
+                </div>
+                <div class="asset-hash">SHA-256: <span id="portable-sha">CED730F077D0B82E551BD79CC4E50255150C31184CB55177A31ECD3B33E01580</span></div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="section-kicker">Before Running</div>
+              <h3 style="margin: 0 0 10px; font-size: 1.22rem;">Requirements &amp; Privacy</h3>
+              <ul class="feature-bullets" style="margin: 0 0 16px; gap: 8px; font-size: 0.92rem;">
+                <li>Requires Python 3.11–3.13 with <code>requirements.txt</code> installed and available on <code>PATH</code>.</li>
+                <li>ComfyUI and AI models are not bundled — connect your existing installation.</li>
+                <li>Back up any custom <code>extra_model_paths.yaml</code> rules before connecting a build.</li>
+                <li>Unsigned binary: click <em>More info → Run anyway</em> only after checking the SHA-256 hash.</li>
+              </ul>
+              <a href="https://github.com/theshubzworld/ComfiO/releases" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                View All Releases on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- More Apps by Shubz World -->
+      <section class="section" id="more-apps" style="padding-top: 24px;">
+        <div class="container">
+          <div class="section-head" style="margin-bottom: 24px;">
+            <div class="section-kicker">More Apps by Shubz World</div>
+            <h2>Companion Windows creator tools built with the same local-first craft.</h2>
+          </div>
+
+          <div class="more-apps-stack">
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/shutdacut-icon-128.png" alt="ShutDaCut icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>ShutDaCut</h3>
+                    <span class="feature-tag">AI Video Editor · Windows 10/11</span>
+                  </div>
+                  <p>Cut. Caption. Grade. Upscale. Multitrack Windows video editor with live LUT previews, 100 motion titles, and optional RTX upscaling.</p>
+                  <div class="more-app-pills"><span>Multitrack Timeline</span><span>Motion Titles</span><span>Local Export</span></div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/ShutDaCut/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
+                <a href="https://github.com/theshubzworld/ShutDaCut" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/slicering-icon-128.png" alt="SliceRing icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>SliceRing</h3>
+                    <span class="feature-tag">Radial File Tool · Windows 10/11</span>
+                  </div>
+                  <p>Hold. Spin. Done. Native radial wheel overlay for instant local file conversion, compression, and Explorer workflows with real encoded sizes.</p>
+                  <div class="more-app-pills"><span>Radial Wheel</span><span>Real Size Preview</span><span>.NET 8 WPF</span></div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/SliceRing/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
+                <a href="https://github.com/theshubzworld/SliceRing" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/recordme-icon-128.png" alt="Recordme icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>Recordme</h3>
+                    <span class="feature-tag">Capture &amp; OCR · Windows 10/11</span>
+                  </div>
+                  <p>Record. Snap. Annotate. Extract text. Fast Windows screen recorder, region screenshot studio, and offline WinRT text extraction.</p>
+                  <div class="more-app-pills"><span>Screen Recording</span><span>Annotations</span><span>Offline OCR</span></div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/RecordME/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
+                <a href="https://github.com/theshubzworld/RecordME" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/owlio-icon-128.png" alt="Owlio icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>Owlio</h3>
+                    <span class="feature-tag">Voice Dictation · Windows 10/11</span>
+                  </div>
+                  <p>Speak naturally. Watch it appear anywhere. Push-to-talk Windows dictation powered by local or optional fast transcription engines.</p>
+                  <div class="more-app-pills"><span>Push-to-Talk</span><span>Global Paste</span><span>Local-First</span></div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/OwliO/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
+                <a href="https://github.com/theshubzworld/OwliO" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/winmaid-icon-128.png" alt="WinMaid icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>WinMaid</h3>
+                    <span class="feature-tag">Storage Caretaker · Windows 10/11</span>
+                  </div>
+                  <p>Inspect daily. Tidy safely. Free C:. Explains every gigabyte in AppData, offloads AI models via NTFS junctions, and finds BLAKE2b duplicates.</p>
+                  <div class="more-app-pills"><span>AppData X-Ray</span><span>AI Offloader</span><span>BLAKE2b Dupes</span></div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/WinMaid/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
+                <a href="https://github.com/theshubzworld/WinMaid" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/liftdaframe-icon-128.png" alt="LiftDaFrame icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>LiftDaFrame</h3>
+                    <span class="feature-tag">Media Utility · Windows 10/11</span>
+                  </div>
+                  <p>Frame extraction and upscaling companion designed to pair cleanly with creator timelines and local AI workflows.</p>
+                  <div class="more-app-pills"><span>Frame Grabber</span><span>Local-First</span><span>Windows x64</span></div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/LiftDaFrame/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Website</a>
+                <a href="https://github.com/theshubzworld/LiftDaFrame" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA Banner -->
+      <section class="section" style="padding-top: 12px;">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Ready to tame your local ComfyUI setup?</h2>
+              <p>Download ComfiO free under the MIT license, or support ongoing Shubz World tools.</p>
+            </div>
+            <div class="cta-actions">
+              <a data-download-setup href="https://github.com/theshubzworld/ComfiO/releases/download/v0.2.8/ComfiO-Setup-0.2.8.exe" class="btn btn-primary btn-lg">
+                Download <span data-version-label>v0.2.8</span>
+              </a>
+              <a href="https://buymeacoffee.com/shubzworld" target="_blank" rel="noopener" class="btn btn-coffee btn-lg">
+                Buy Me a Coffee
+              </a>
+              <a href="https://github.com/theshubzworld/ComfiO" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+                Star on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="maker">
+            <img src="https://avatars.githubusercontent.com/u/176368083?v=4&amp;s=64" alt="Shubz World avatar" width="42" height="42" />
+            <div>
+              <strong>Shubz World</strong>
+              <span>Independent local-first Windows creator tools</span>
+            </div>
+          </div>
+          <div class="social-pills">
+            <a href="https://buymeacoffee.com/shubzworld" target="_blank" rel="noopener" class="social-pill coffee">Buy Me a Coffee</a>
+            <a href="https://theinstadna.com" target="_blank" rel="noopener" class="social-pill">theinstadna.com</a>
+            <a href="https://github.com/theshubzworld" target="_blank" rel="noopener" class="social-pill">@theshubzworld</a>
+            <a href="https://instagram.com/theinstadna" target="_blank" rel="noopener" class="social-pill">@theinstadna</a>
+            <a href="https://instagram.com/shubz.ai.labs" target="_blank" rel="noopener" class="social-pill">@shubz.ai.labs</a>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <span>© 2026 Shubz World · <a href="https://github.com/theshubzworld/ComfiO/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · <a href="https://github.com/theshubzworld/ComfiO/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a></span>
+          <span>Local-first by default · No telemetry</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js?v=1"></script>
+  </body>
+</html>
